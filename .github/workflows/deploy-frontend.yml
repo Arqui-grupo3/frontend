@@ -14,6 +14,7 @@ env:
   VITE_AUTH0_CLIENT_ID: ${{ vars.VITE_AUTH0_CLIENT_ID }}
   VITE_AUTH0_AUDIENCE: ${{ vars.VITE_AUTH0_AUDIENCE }}
   VITE_API_URL: ${{ vars.VITE_API_URL || 'https://api.fasantamaria.me' }}
+  VITE_FEED_URL: ${{ vars.VITE_FEED_URL }}
 
 jobs:
   build-and-deploy:
@@ -35,7 +36,7 @@ jobs:
           CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
           set -euo pipefail
-          for name in VITE_AUTH0_DOMAIN VITE_AUTH0_CLIENT_ID VITE_AUTH0_AUDIENCE S3_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
+          for name in VITE_AUTH0_DOMAIN VITE_AUTH0_CLIENT_ID VITE_AUTH0_AUDIENCE VITE_FEED_URL S3_BUCKET CLOUDFRONT_DISTRIBUTION_ID; do
             if [ -z "${!name}" ]; then
               echo "Falta configurar la variable de repositorio $name" >&2
               exit 1

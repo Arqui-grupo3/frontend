@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '../context/useAuth'
 import { dataService } from '../services/dataService'
+import { LiveFeed } from './LiveFeed'
 
 const formatNumber = (val) => {
   const num = Number(val)
@@ -162,6 +163,8 @@ export function MarketAdminView() {
           </button>
         </div>
       </div>
+
+      <LiveFeed />
 
       {feedback && (
         <div style={{

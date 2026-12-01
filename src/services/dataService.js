@@ -445,6 +445,8 @@ export const dataService = {
     return Array.isArray(res?.items) ? res.items : []
   },
 
+  getFeedTicket: async (token) => apiRequest('/admin/feed-ticket', token, { method: 'POST' }),
+
   getAdminSwaps: async (token) => {
     const res = await apiRequest('/admin/swaps', token)
     return {
